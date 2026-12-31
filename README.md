@@ -1,4 +1,4 @@
-# Monkey Typing — DOM Practice
+# Monkey Typing
 
 ## Project Submission Guidelines
 
