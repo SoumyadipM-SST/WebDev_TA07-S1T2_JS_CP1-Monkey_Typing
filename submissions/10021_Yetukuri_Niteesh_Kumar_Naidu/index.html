@@ -1,0 +1,354 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="Type Master - Test and improve your typing speed and accuracy.">
+
+    <title>Type Master | Typing Speed Test</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body data-theme="serika">
+
+    <div class="app-container">
+
+        <!-- ================= HEADER ================= -->
+
+        <header class="header">
+
+            <a href="#" class="logo">
+                <span class="logo-icon">⌨</span>
+                <span>type<span class="logo-accent">master</span></span>
+            </a>
+
+            <div class="header-actions">
+
+                <span class="header-tagline">
+                    Practice. Improve. Master.
+                </span>
+
+                <button id="sound-btn" class="icon-btn"
+                    aria-label="Toggle sound" title="Toggle sound">
+                    <span id="sound-icon">♪</span>
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- ================= SETTINGS ================= -->
+
+        <section class="settings-panel">
+
+            <div class="setting-group">
+
+                <span class="setting-label">TEST MODE</span>
+
+                <div class="button-group" id="mode-buttons">
+
+                    <button class="mode-btn active" data-mode="time">
+                        <span>◷</span> Time
+                    </button>
+
+                    <button class="mode-btn" data-mode="words">
+                        <span>≡</span> Words
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="setting-group">
+
+                <span class="setting-label" id="options-label">
+                    DURATION
+                </span>
+
+                <div class="button-group" id="time-options">
+
+                    <button class="option-btn" data-value="15">15</button>
+                    <button class="option-btn active" data-value="30">30</button>
+                    <button class="option-btn" data-value="60">60</button>
+                    <button class="option-btn" data-value="120">120</button>
+
+                </div>
+
+                <div class="button-group hidden" id="word-options">
+
+                    <button class="option-btn" data-value="10">10</button>
+                    <button class="option-btn active" data-value="25">25</button>
+                    <button class="option-btn" data-value="50">50</button>
+                    <button class="option-btn" data-value="100">100</button>
+
+                </div>
+
+            </div>
+
+
+            <div class="setting-group">
+
+                <span class="setting-label">MODIFIERS</span>
+
+                <div class="button-group">
+
+                    <button id="punctuation-btn" class="toggle-btn">
+                        Punctuation
+                    </button>
+
+                    <button id="numbers-btn" class="toggle-btn">
+                        Numbers
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= LIVE STATISTICS ================= -->
+
+        <section class="live-stats">
+
+            <div class="stat-box">
+
+                <span class="stat-label" id="timer-label">TIME</span>
+                <span class="stat-number" id="timer">30</span>
+
+            </div>
+
+            <div class="stat-box">
+
+                <span class="stat-label">WPM</span>
+                <span class="stat-number" id="live-wpm">0</span>
+
+            </div>
+
+            <div class="stat-box">
+
+                <span class="stat-label">ACCURACY</span>
+                <span class="stat-number" id="live-accuracy">100%</span>
+
+            </div>
+
+            <div class="stat-box">
+
+                <span class="stat-label">PERSONAL BEST</span>
+                <span class="stat-number" id="best-wpm">0</span>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= TYPING AREA ================= -->
+
+        <main class="typing-card" id="typing-card">
+
+            <div class="typing-card-header">
+
+                <div>
+                    <span class="section-dot"></span>
+                    <span>YOUR TYPING TEST</span>
+                </div>
+
+                <span id="typing-status">
+                    Click below and start typing
+                </span>
+
+            </div>
+
+
+            <div id="text-display" class="text-display"
+                aria-label="Text to type"></div>
+
+
+            <textarea
+                id="input-field"
+                placeholder="Start typing here..."
+                autocomplete="off"
+                autocorrect="off"
+                autocapitalize="off"
+                spellcheck="false"
+                rows="3"
+                aria-label="Typing input"
+            ></textarea>
+
+
+            <div class="typing-footer">
+
+                <span>Backspace enabled</span>
+
+                <span>Esc = Restart</span>
+
+                <span>Tab + Enter = Restart</span>
+
+            </div>
+
+        </main>
+
+
+        <!-- ================= ACTION BUTTONS ================= -->
+
+        <section class="action-section">
+
+            <button id="restart-btn" class="restart-btn">
+
+                <span>↻</span>
+                Restart Test
+
+            </button>
+
+            <p class="action-hint">
+                Focus on accuracy first. Speed will follow.
+            </p>
+
+        </section>
+
+
+        <!-- ================= RESULTS DASHBOARD ================= -->
+
+        <section id="results-section" class="results-section hidden">
+
+            <div class="results-header">
+
+                <span class="results-icon">🏆</span>
+
+                <h2>Test Completed!</h2>
+
+                <p>Your typing performance summary</p>
+
+            </div>
+
+
+            <div class="results-grid">
+
+                <div class="result-card highlight-card">
+
+                    <span>Raw WPM</span>
+                    <strong id="result-raw">0</strong>
+
+                </div>
+
+                <div class="result-card highlight-card">
+
+                    <span>Net WPM</span>
+                    <strong id="result-net">0</strong>
+
+                </div>
+
+                <div class="result-card">
+
+                    <span>Accuracy</span>
+                    <strong id="result-accuracy">0%</strong>
+
+                </div>
+
+                <div class="result-card">
+
+                    <span>Consistency</span>
+                    <strong id="result-consistency">0%</strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="character-section">
+
+                <h3>Character Statistics</h3>
+
+                <div class="character-grid">
+
+                    <div class="character-item">
+
+                        <span class="correct-dot"></span>
+
+                        <span>Correct</span>
+
+                        <strong id="result-correct">0</strong>
+
+                    </div>
+
+
+                    <div class="character-item">
+
+                        <span class="incorrect-dot"></span>
+
+                        <span>Incorrect</span>
+
+                        <strong id="result-incorrect">0</strong>
+
+                    </div>
+
+
+                    <div class="character-item">
+
+                        <span class="extra-dot"></span>
+
+                        <span>Extra</span>
+
+                        <strong id="result-extra">0</strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <p id="record-message" class="record-message"></p>
+
+
+            <button id="result-restart" class="restart-btn">
+
+                ↻ Try Again
+
+            </button>
+
+        </section>
+
+
+        <!-- ================= FOOTER ================= -->
+
+        <footer class="footer">
+
+            <div class="theme-control">
+
+                <label for="theme-select">THEME</label>
+
+                <select id="theme-select">
+
+                    <option value="serika">Serika Dark</option>
+                    <option value="dracula">Dracula</option>
+                    <option value="nord">Nord</option>
+                    <option value="light">Light</option>
+
+                </select>
+
+            </div>
+
+
+            <div class="footer-text">
+
+                <p>Type Master © 2027</p>
+                <p>Built with HTML, CSS & JavaScript</p>
+
+            </div>
+
+        </footer>
+
+    </div>
+
+</body>
+
+</html>
