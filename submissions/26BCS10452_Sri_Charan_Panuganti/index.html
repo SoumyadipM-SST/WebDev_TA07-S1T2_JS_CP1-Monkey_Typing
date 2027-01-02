@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Type Master</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Type Master</h1>
+
+    <div class="top-bar">
+      <div>
+        <button class="mode" data-time="15">15s</button>
+        <button class="mode active" data-time="30">30s</button>
+        <button class="mode" data-time="60">60s</button>
+      </div>
+      <div id="timer">30</div>
+    </div>
+
+    <div id="typing-area">
+      <div id="text-box"></div>
+      <input type="text" id="input-field" placeholder="Start typing here..."
+             autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+    </div>
+
+    <p id="results"></p>
+    <button id="reset-btn">Restart</button>
+    <p>Shortcuts: Esc, or Tab then Enter, to restart.</p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
