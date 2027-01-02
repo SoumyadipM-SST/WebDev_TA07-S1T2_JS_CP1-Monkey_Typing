@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#323437" />
+  <meta name="description" content="A clean, responsive typing speed test built with HTML, CSS, and Vanilla JavaScript." />
+  <title>Type Master — Typing Speed Test</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
+</head>
+<body data-theme="serika">
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="Type Master home">
+        <span class="brand-mark" aria-hidden="true">⌨</span>
+        <span>type<span class="brand-accent">master</span></span>
+      </a>
+      <div class="header-actions">
+        <label class="theme-control" for="theme-select">
+          <span class="control-icon" aria-hidden="true">◐</span>
+          <select id="theme-select" aria-label="Choose a theme">
+            <option value="serika">Serika Dark</option>
+            <option value="dracula">Dracula</option>
+            <option value="nord">Nord</option>
+            <option value="light">Light</option>
+          </select>
+        </label>
+        <button class="icon-button" id="restart-top" type="button" title="Restart test (Esc)" aria-label="Restart test">
+          <span aria-hidden="true">↻</span>
+        </button>
+      </div>
+    </header>
+
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow">YOUR DAILY DOSE OF KEYBOARD PRACTICE</p>
+      <h1 id="page-title">Find your <span>flow.</span></h1>
+      <p class="intro-copy">A little practice every day makes a faster typist.</p>
+    </section>
+
+    <section class="test-panel" aria-label="Typing test">
+      <div class="mode-toolbar">
+        <div class="mode-tabs" role="group" aria-label="Test mode">
+          <button class="mode-tab active" data-mode="time" type="button" aria-pressed="true">◷ <span>time</span></button>
+          <button class="mode-tab" data-mode="words" type="button" aria-pressed="false">≡ <span>words</span></button>
+        </div>
+        <div class="mode-options" id="time-options" aria-label="Test duration">
+          <button class="option-button" data-value="15" type="button">15</button>
+          <button class="option-button active" data-value="30" type="button">30</button>
+          <button class="option-button" data-value="60" type="button">60</button>
+          <button class="option-button" data-value="120" type="button">120</button>
+          <span class="option-unit">seconds</span>
+        </div>
+        <div class="mode-options hidden" id="words-options" aria-label="Word count">
+          <button class="option-button" data-value="10" type="button">10</button>
+          <button class="option-button active" data-value="25" type="button">25</button>
+          <button class="option-button" data-value="50" type="button">50</button>
+          <button class="option-button" data-value="100" type="button">100</button>
+          <span class="option-unit">words</span>
+        </div>
+      </div>
+
+      <div class="settings-row">
+        <div class="settings-group">
+          <label class="toggle-label"><input id="punctuation-toggle" type="checkbox" /> <span class="fake-check"></span> punctuation</label>
+          <label class="toggle-label"><input id="numbers-toggle" type="checkbox" /> <span class="fake-check"></span> numbers</label>
+        </div>
+        <div class="live-indicator"><span class="live-dot"></span><span id="status-label">ready to test</span></div>
+      </div>
+
+      <div class="stats-row" aria-live="polite">
+        <div class="stat-card primary-stat">
+          <span class="stat-label">wpm</span>
+          <strong id="wpm-stat">0</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">accuracy</span>
+          <strong id="accuracy-stat">100<span class="stat-suffix">%</span></strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label" id="time-stat-label">time</span>
+          <strong id="time-stat">30<span class="stat-suffix">s</span></strong>
+        </div>
+        <div class="stat-card best-card">
+          <span class="stat-label">personal best</span>
+          <strong id="best-stat">—</strong>
+        </div>
+      </div>
+
+      <div class="typing-area" id="typing-area">
+        <div class="typing-prompt" id="typing-prompt" aria-hidden="true"></div>
+        <textarea id="input-field" class="typing-input" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" aria-label="Type the displayed text here" tabindex="0"></textarea>
+        <div class="typing-overlay" id="typing-overlay">
+          <span class="overlay-icon" aria-hidden="true">⌨</span>
+          <span>Click here or start typing to focus</span>
+        </div>
+      </div>
+
+      <div class="panel-footer">
+        <p class="keyboard-hint"><kbd>tab</kbd> + <kbd>enter</kbd> or <kbd>esc</kbd> to restart</p>
+        <button class="restart-button" id="restart-button" type="button"><span aria-hidden="true">↻</span> restart test</button>
+      </div>
+    </section>
+
+    <section class="below-grid" aria-label="Typing test information">
+      <article class="info-card">
+        <span class="info-icon" aria-hidden="true">↗</span>
+        <div><h2>Build consistency</h2><p>Short, focused sessions can help you improve your speed over time.</p></div>
+      </article>
+      <article class="info-card">
+        <span class="info-icon" aria-hidden="true">◎</span>
+        <div><h2>Accuracy first</h2><p>Try to keep your accuracy high before pushing for more words per minute.</p></div>
+      </article>
+    </section>
+
+    <footer class="footer">
+      <p>Made for practice <span aria-hidden="true">·</span> Built with HTML, CSS &amp; JavaScript</p>
+      <p class="footer-shortcuts"><kbd>esc</kbd> restart <span>·</span> <kbd>tab</kbd> + <kbd>enter</kbd> restart</p>
+    </footer>
+  </main>
+
+  <section class="result-backdrop hidden" id="result-modal" role="dialog" aria-modal="true" aria-labelledby="result-title">
+    <div class="result-card">
+      <button class="modal-close" id="close-results" type="button" aria-label="Close results">×</button>
+      <p class="eyebrow">TEST COMPLETED</p>
+      <h2 id="result-title">Nice work<span>!</span></h2>
+      <p class="result-subtitle" id="result-subtitle">Here is how you did.</p>
+      <div class="result-highlight">
+        <div><span class="stat-label">net wpm</span><strong id="result-wpm">0</strong></div>
+        <div><span class="stat-label">accuracy</span><strong id="result-accuracy">100%</strong></div>
+      </div>
+      <div class="result-grid">
+        <div class="result-metric"><span>raw wpm</span><strong id="result-raw">0</strong></div>
+        <div class="result-metric"><span>characters</span><strong id="result-characters">0 / 0 / 0</strong><small>correct / incorrect / extra</small></div>
+        <div class="result-metric"><span>consistency</span><strong id="result-consistency">—</strong></div>
+        <div class="result-metric"><span>time</span><strong id="result-time">0s</strong></div>
+      </div>
+      <p class="best-message" id="best-message"></p>
+      <button class="result-restart" id="result-restart" type="button">Try again <span aria-hidden="true">↗</span></button>
+    </div>
+  </section>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
